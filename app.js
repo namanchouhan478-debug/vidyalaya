@@ -2,6 +2,8 @@
 const SUPABASE_URL = 'https://siseqgyjrmyjwjmaeewo.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_HW_wTQvV7JObPcOlxPfRKg_IAj4oz7X';
 const EMAIL_DOMAIN = 'vidyalaya.local';
+const APP_URL = 'https://namanchouhan478-debug.github.io/vidyalaya/';
+const IN_ANDROID_APP = /VidyalayaApp/.test(navigator.userAgent);
 const SB_LIB = window.SB_LIB || 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const { createClient } = await import(SB_LIB);
@@ -1080,7 +1082,7 @@ function staffForm(done) {
       const info = `School code: ${state.school.code}\nUsername: ${f.username}\nPassword: ${f.password}`;
       const m2 = modal(`<h2>Login created ✔</h2><p>Share these details with <b>${esc(f.full_name)}</b>:</p><div class="card pre" style="background:#fafbfd">${esc(info)}</div>
         <div class="modal-f">${waPhone(f.phone) ? '<button class="btn wa" data-wa>Send on WhatsApp</button>' : ''}<button class="btn sec" data-close>Done</button></div>`);
-      m2.el.querySelector('[data-wa]')?.addEventListener('click', () => openWA(f.phone, `${state.school.name} – Vidyalaya app login\n\n${info}\n\nOpen: ${location.origin}`));
+      m2.el.querySelector('[data-wa]')?.addEventListener('click', () => openWA(f.phone, `${state.school.name} – Vidyalaya app login\n\n${info}\n\nOpen: ${APP_URL}`));
     } catch (err) { toast(niceError(err), 'err'); busy(btn, false); }
   };
 }
@@ -1111,7 +1113,7 @@ async function vAccount(el) {
     <div class="card"><table class="t"><tbody><tr><th>Name</th><td>${esc(state.me.full_name)}</td></tr><tr><th>Role</th><td>${esc(state.me.role)}</td></tr>
       <tr><th>School code</th><td>${esc(state.school.code)}</td></tr><tr><th>Username</th><td>${esc(state.me.username)}</td></tr></tbody></table></div>
     <div class="card"><h3>Change password</h3><form id="pwF"><label class="f">New password<input name="p1" type="password" minlength="6" required></label><label class="f">Confirm password<input name="p2" type="password" minlength="6" required></label><button class="btn">Change password</button></form></div>
-    <div class="card"><h3>Install on phone</h3><p class="small muted">Android (Chrome): open the menu ⋮ → <b>Add to Home screen</b> / <b>Install app</b>. The app will open like a normal app.</p></div>
+    ${IN_ANDROID_APP ? '' : '<div class="card"><h3>Install on phone</h3><p class="small muted">Android (Chrome): open the menu ⋮ → <b>Add to Home screen</b> / <b>Install app</b>. The app will open like a normal app.</p></div>'}
     <button class="btn bad" id="lo">Logout</button>`;
   $('#pwF', el).onsubmit = async (e) => {
     e.preventDefault(); const f = formData(e.target);
